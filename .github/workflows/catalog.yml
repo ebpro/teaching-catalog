@@ -9,7 +9,10 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Flotte self-hosted (plus d'ubuntu-latest) : setup-python/setup-node
+    # installent la toolchain sur le runner cible, et le job deploy (memes
+    # etiquettes) consomme deja l'artefact sur cette flotte.
+    runs-on: [self-hosted, linux, ebpro-org, x64]
     concurrency:
       group: catalog-build
       cancel-in-progress: true
