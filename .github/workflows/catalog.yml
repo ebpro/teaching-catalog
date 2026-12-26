@@ -149,6 +149,7 @@ jobs:
         # URL grounded in the rsync target of the step above
         # (teaching-material/catalog/) on the same TEACHING_BASE_URL base
         # pattern the _quarto-utils card step uses.
+        # Dual URL (human decision 2026-12-26): producer URL + vitrine view.
         if: success()
         continue-on-error: true
         env:
@@ -168,7 +169,8 @@ jobs:
           SERVER="https://matrix.famillebruno.net:8443"
           CARD_BASE="${TEACHING_BASE_URL:-https://bruno.univ-tln.fr/teaching-material}"
           URL="${CARD_BASE%/}/catalog/"
-          BODY="📚 ${REPO_NAME} — ${GITHUB_REF_NAME} @ ${SHORT_SHA} → ${URL}"
+          VITRINE="https://bruno.univ-tln.fr/homepage/catalog/"
+          BODY="📚 ${REPO_NAME} — ${GITHUB_REF_NAME} @ ${SHORT_SHA} → ${URL} · vitrine: ${VITRINE}"
           ESC="${BODY//\\/\\\\}"; ESC="${ESC//\"/\\\"}"
           PAYLOAD="{\"body\":\"${ESC}\",\"msgtype\":\"m.text\"}"
           HTTP="$(curl -sS --connect-timeout 5 --max-time 20 -o /dev/null -w '%{http_code}' -X PUT -H "Authorization: Bearer ${MATRIX_TOKEN}" -H 'Content-Type: application/json' -d "$PAYLOAD" "${SERVER}/_matrix/client/v3/rooms/${MATRIX_ROOM_ID}/send/m.room.message/${TXN}" || echo 000)"
