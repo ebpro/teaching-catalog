@@ -153,13 +153,13 @@ jobs:
         if: success()
         continue-on-error: true
         env:
-          MATRIX_TOKEN: ${{ secrets.MATRIX_TEACHING_TOKEN }}
+          MATRIX_TOKEN: ${{ secrets.MATRIX_FAMILLE_TOKEN }}
           MATRIX_ROOM_ID: ${{ vars.MATRIX_TEACHING_ROOM_ID }}
           TEACHING_BASE_URL: ${{ secrets.TEACHING_BASE_URL }}
         run: |
           set -euo pipefail
           if [ -z "${MATRIX_TOKEN:-}" ] || [ -z "${MATRIX_ROOM_ID:-}" ]; then
-            echo "::notice::Matrix notification skipped: MATRIX_TEACHING_TOKEN (secret) or MATRIX_TEACHING_ROOM_ID (variable) not set (OPS-69 pending)."
+            echo "::notice::Matrix notification skipped: MATRIX_FAMILLE_TOKEN (secret) or MATRIX_TEACHING_ROOM_ID (variable) not set (OPS-69 pending)."
             exit 0
           fi
           SHORT_SHA="${GITHUB_SHA:0:7}"
