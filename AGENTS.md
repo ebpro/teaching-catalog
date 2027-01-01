@@ -112,6 +112,11 @@ Fait date autorise ici uniquement ; la clause 5 de TEACHING-FLEET.md s'arrete a 
   manuel, et ses commentaires le disent desormais. Sa suppression complete est une decision distincte,
   non prise. Les secrets d'organisation `CF_API_TOKEN` et `CF_ACCOUNT_ID` restent en place : leur
   suppression est une action individuelle separee, non demandee.
+
+> **Correction (2027-01-01, OPS-103)** : les secrets d'organisation `CF_API_TOKEN` et `CF_ACCOUNT_ID`
+> mentionnes ci-dessus ont ete supprimes de l'org `ebpro` le 2026-12-30 (OPS-6). Les phrases qui
+> precedent sont un instantane historique de l'audit TCH-27 ; la suppression est depuis un fait accompli.
+
 - **Ce qui est prouve, et ce qui ne l'est pas.** Le retrait est prouve dans l'arbre de travail : zero
   occurrence de `cleanup.yml` hors la presente zone ledger, `python3 -m py_compile catalog.py` correct,
   et le workflow restant `catalog.yml` non touche. Ce qui n'est pas prouve : tout effet en ligne, aucun
